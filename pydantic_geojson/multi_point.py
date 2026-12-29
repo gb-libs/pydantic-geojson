@@ -1,6 +1,6 @@
 from pydantic import Field, model_validator
 
-from ._base import Coordinates, GeoJSONModel, MultiPointFieldType, validate_no_feature_members
+from ._base import GeoJSONModel, MultiPointFieldType, Position, validate_no_feature_members
 
 
 class MultiPointModel(GeoJSONModel):
@@ -17,7 +17,7 @@ class MultiPointModel(GeoJSONModel):
     """
 
     type: MultiPointFieldType
-    coordinates: list[Coordinates] = Field(
+    coordinates: list[Position] = Field(
         ...,
         description="An array of positions. Each position is "
         "[longitude, latitude] or [longitude, latitude, altitude].",

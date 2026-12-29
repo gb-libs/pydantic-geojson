@@ -59,10 +59,7 @@ class TestLineStringModel:
         serialized = ls_model.model_dump(mode="json")
 
         assert serialized["type"] == "LineString"
-        assert len(serialized["coordinates"]) == len(valid_linestring_data["coordinates"])
-        # Coordinates may include None for altitude, so check first 2 elements of each coordinate
-        for idx, coord in enumerate(serialized["coordinates"]):
-            assert coord[:2] == valid_linestring_data["coordinates"][idx]
+        assert serialized["coordinates"] == valid_linestring_data["coordinates"]
         assert "bbox" in serialized
 
     def test_linestring_json_serialization(self, valid_linestring_data):

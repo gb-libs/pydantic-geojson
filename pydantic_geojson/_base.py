@@ -1,7 +1,7 @@
 import math
 from typing import Annotated, Literal, NamedTuple, Optional, Union
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, PlainSerializer
 
 LonField = Annotated[
     Union[float, int],
@@ -116,6 +116,16 @@ class Coordinates(NamedTuple):
         return lon_equal and lat_equal and alt_equal
 
 
+# GeoJSON positions contain only numbers (RFC 7946, section 3.1.1).
+Position = Annotated[
+    Coordinates,
+    PlainSerializer(
+        lambda coord: coord[:2] if coord.alt is None else coord,
+        when_used="json",
+    ),
+]
+
+
 def check_linear_ring(linear_ring: list[Coordinates]) -> list[Coordinates]:
     """Validate that a linear ring meets GeoJSON requirements.
 
@@ -143,7 +153,7 @@ def check_linear_ring(linear_ring: list[Coordinates]) -> list[Coordinates]:
     return linear_ring
 
 
-LinearRing = Annotated[list[Coordinates], AfterValidator(check_linear_ring)]
+LinearRing = Annotated[list[Position], AfterValidator(check_linear_ring)]
 
 
 def validate_bbox(bbox: Optional[list[float]]) -> Optional[list[float]]:

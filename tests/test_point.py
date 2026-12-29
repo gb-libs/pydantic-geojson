@@ -1,5 +1,7 @@
 """Tests for PointModel."""
 
+import json
+
 import pytest
 from pydantic import ValidationError
 
@@ -82,24 +84,19 @@ class TestPointModel:
         serialized = point.model_dump(mode="json")
 
         assert serialized["type"] == "Point"
-        # Coordinates may include None for altitude, so check first 2 elements
-        assert serialized["coordinates"][:2] == valid_point_data["coordinates"]
+        assert serialized["coordinates"] == valid_point_data["coordinates"]
         assert "bbox" in serialized
         assert serialized["bbox"] is None
 
-    def test_point_json_serialization(self, valid_point_data):
-        """Test Point model JSON serialization."""
-        point = PointModel(**valid_point_data)
-        json_str = point.model_dump_json()
+    @pytest.mark.parametrize("coords", [[3.5, 23], [3.5, 23, 0], [3.5, 23, -10]])
+    def test_point_json_serialization(self, coords):
+        """Keep exactly the supplied dimensions, including a zero altitude."""
+        point = PointModel.model_validate({"type": "Point", "coordinates": coords})
 
-        assert '"type":"Point"' in json_str
-        assert str(valid_point_data["coordinates"][0]) in json_str
-        assert str(valid_point_data["coordinates"][1]) in json_str
+        assert json.loads(point.model_dump_json())["coordinates"] == coords
 
     def test_point_from_json(self, valid_point_data):
         """Test creating Point from JSON string."""
-        import json
-
         json_str = json.dumps(valid_point_data)
         point = PointModel.model_validate_json(json_str)
 

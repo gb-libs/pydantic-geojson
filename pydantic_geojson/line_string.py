@@ -1,6 +1,6 @@
 from pydantic import Field, model_validator
 
-from ._base import Coordinates, GeoJSONModel, LineStringFieldType, validate_no_feature_members
+from ._base import GeoJSONModel, LineStringFieldType, Position, validate_no_feature_members
 
 
 class LineStringModel(GeoJSONModel):
@@ -17,7 +17,7 @@ class LineStringModel(GeoJSONModel):
     """
 
     type: LineStringFieldType
-    coordinates: list[Coordinates] = Field(
+    coordinates: list[Position] = Field(
         ...,
         min_length=2,
         description="An array of two or more positions. Each position is "
