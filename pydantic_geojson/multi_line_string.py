@@ -2,10 +2,10 @@ from typing import Annotated
 
 from pydantic import AfterValidator, Field, model_validator
 
-from ._base import Coordinates, GeoJSONModel, MultiLineStringFieldType, validate_no_feature_members
+from ._base import GeoJSONModel, MultiLineStringFieldType, Position, validate_no_feature_members
 
 
-def validate_linestring_coordinates(coords: list[Coordinates]) -> list[Coordinates]:
+def validate_linestring_coordinates(coords: list[Position]) -> list[Position]:
     """Validate that a LineString has at least 2 coordinates.
 
     According to RFC 7946 Section 3.1.4, a LineString must have two or more positions.
@@ -27,9 +27,7 @@ def validate_linestring_coordinates(coords: list[Coordinates]) -> list[Coordinat
     return coords
 
 
-LineStringCoordinates = Annotated[
-    list[Coordinates], AfterValidator(validate_linestring_coordinates)
-]
+LineStringCoordinates = Annotated[list[Position], AfterValidator(validate_linestring_coordinates)]
 
 
 class MultiLineStringModel(GeoJSONModel):

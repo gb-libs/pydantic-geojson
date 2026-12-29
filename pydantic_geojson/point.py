@@ -1,6 +1,6 @@
 from pydantic import Field, model_validator
 
-from ._base import Coordinates, GeoJSONModel, PointFieldType, validate_no_feature_members
+from ._base import GeoJSONModel, PointFieldType, Position, validate_no_feature_members
 
 
 class PointModel(GeoJSONModel):
@@ -17,7 +17,7 @@ class PointModel(GeoJSONModel):
     """
 
     type: PointFieldType
-    coordinates: Coordinates = Field(
+    coordinates: Position = Field(
         ...,
         description="A single coordinate position. Must be [longitude, latitude] "
         "or [longitude, latitude, altitude].",

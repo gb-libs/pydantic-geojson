@@ -43,10 +43,7 @@ class TestMultiPointModel:
         serialized = mp_model.model_dump(mode="json")
 
         assert serialized["type"] == "MultiPoint"
-        assert len(serialized["coordinates"]) == len(valid_multi_point_data["coordinates"])
-        # Coordinates may include None for altitude, so check first 2 elements of each coordinate
-        for idx, coord in enumerate(serialized["coordinates"]):
-            assert coord[:2] == valid_multi_point_data["coordinates"][idx]
+        assert serialized["coordinates"] == valid_multi_point_data["coordinates"]
         assert "bbox" in serialized
 
     def test_multi_point_json_serialization(self, valid_multi_point_data):

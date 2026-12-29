@@ -77,6 +77,9 @@ data = {
     "coordinates": [-105.01621, 39.57422]
 }
 point = PointModel(**data)
+
+# JSON omits a missing altitude and preserves a supplied altitude, including zero.
+assert point.model_dump(mode="json")["coordinates"] == data["coordinates"]
 ```
 
 </td>
